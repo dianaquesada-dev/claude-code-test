@@ -1,0 +1,119 @@
+/* Scanline Effect */
+.scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 50%,
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(4px); }
+}
+
+/* CRT Screen Curvature (subtle) */
+#crt-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 255, 0, 0.02) 0%,
+        rgba(0, 0, 0, 0.5) 100%
+    );
+    pointer-events: none;
+    z-index: 998;
+}
+
+/* Screen Flicker Effect */
+@keyframes flicker {
+    0% { opacity: 0.97; }
+    2% { opacity: 0.96; }
+    4% { opacity: 0.98; }
+    19% { opacity: 0.97; }
+    21% { opacity: 0.96; }
+    23% { opacity: 1; }
+    80% { opacity: 0.97; }
+    83% { opacity: 0.99; }
+    87% { opacity: 0.98; }
+}
+
+#terminal {
+    animation: flicker 5s infinite;
+}
+
+/* Text Glow Enhancement */
+.glow-intense {
+    text-shadow:
+        0 0 5px var(--matrix-green),
+        0 0 10px var(--matrix-green),
+        0 0 15px var(--matrix-green);
+}
+
+/* Typing Cursor Animation during bot response */
+.typing-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    background: var(--matrix-green);
+    margin-left: 2px;
+    animation: blink-fast 0.5s step-end infinite;
+    vertical-align: text-bottom;
+}
+
+@keyframes blink-fast {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* CRT Vignette */
+#crt-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.3) 80%,
+        rgba(0, 0, 0, 0.7) 100%
+    );
+    pointer-events: none;
+    z-index: 997;
+}
+
+/* Power-on animation (optional) */
+@keyframes power-on {
+    0% {
+        transform: scaleY(0.001) scaleX(1);
+        opacity: 0;
+    }
+    50% {
+        transform: scaleY(0.5) scaleX(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scaleY(1) scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* Apply power-on effect to terminal on load */
+#terminal {
+    animation: power-on 0.5s ease-out, flicker 5s infinite;
+}
